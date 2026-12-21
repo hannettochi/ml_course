@@ -1,0 +1,9 @@
+numpy
+pandas
+scikit-learn>=1.6
+matplotlib
+seaborn
+lightgbm
+xgboost
+catboost
+jupyterlab
