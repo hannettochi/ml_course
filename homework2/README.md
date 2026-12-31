@@ -26,7 +26,13 @@
 
 **0,80453, 1119-е место.** Лучший результат дала модель LightGBM с палубой, номером и стороной каюты.
 
-![Результат hannettochi на Kaggle — 0,80453 и 1119-е место](assets/kaggle_scores.png)
+| Модель | Групповая CV accuracy | Kaggle accuracy |
+|---|---:|---:|
+| LightGBM с полной каютой | 81,03% | 0,80453 |
+| CatBoost | 81,32% | Нет подтверждённого результата |
+| LightGBM и CatBoost, среднее 50/50 | 81,18% | 0,80430 (из журнала экспериментов) |
+
+![Результат на Kaggle — 0,80453 и 1119-е место](assets/kaggle_scores.png)
 
 ## Как воспроизвести
 
@@ -40,5 +46,5 @@
    python -m jupyterlab
    ```
 
-3. В [основном ноутбуке](spaceship_titanic.ipynb) выбрать **Run All**. Итоговые прогнозы появятся в `predictions/submission_lightgbm.csv`. Для повторения проверок признаков, сеток параметров и ансамблей запустить [ноутбук с экспериментами](experiments.ipynb).
-4. Для запуска на Kaggle импортировать ноутбук, подключить **Spaceship Titanic** через **Add Input** и выбрать **Run All**. Основной ноутбук сохранит CSV в `/kaggle/working/submission_lightgbm.csv`.
+3. В [основном ноутбуке](spaceship_titanic.ipynb) выбрать **Run All**. Итоговые прогнозы появятся в `predictions/submission_lightgbm.csv` и `predictions/submission_catboost.csv`. Для повторения проверок признаков, сеток параметров и ансамблей запустить [ноутбук с экспериментами](experiments.ipynb).
+4. Для запуска на Kaggle импортировать ноутбук, подключить **Spaceship Titanic** через **Add Input** и выбрать **Run All**. Основной ноутбук сохранит оба CSV в `/kaggle/working/`. Для оценки одиночной модели CatBoost в Kaggle нужен файл `submission_catboost.csv`.
